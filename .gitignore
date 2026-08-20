@@ -3,6 +3,7 @@
 
 # Except for the machine_learning directory
 !/machine_learning/
+!/geostatistics/
 
 # Ignore pyvenv.cfg
 pyvenv.cfg
