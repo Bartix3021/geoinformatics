@@ -1,0 +1,8 @@
+# Ignore all directories in the root folder
+/*/
+
+# Except for the machine_learning directory
+!/machine_learning/
+
+# Ignore pyvenv.cfg
+pyvenv.cfg
