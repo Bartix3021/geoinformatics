@@ -1,0 +1,38 @@
+1. Load and profile the ASCII grid
+
+Worked example. Similar problem (NDVI GeoTIFF in UTM 30N):
+raster2pgsql -s 32630 -t 100x100 -I -C -M ndvi.tif public.ndvi > ndvi.sql
+psql -d gis -f ndvi.sql
+SELECT count(*) AS tiles, min(ST_SRID(rast)) FROM ndvi;
+SELECT (ST_SummaryStatsAgg(rast, 1, true)).* FROM ndvi;
+Load the grid into PostGIS as table lst_valencia with 50 x 50 pixel tiles and the correct SRID. How many tiles does the table hold? How many valid (non-nodata) land pixels are there? What are the minimum and maximum valid LST?
+
+Deliverable
+Tile count, valid pixel count, min and max LST (2 decimals), and the exact load command you used.
+
+2. Heat at the city hall
+
+Worked example. Similar problem (mean NDVI within 1 km of a point):
+SELECT (ST_SummaryStatsAgg(ST_Clip(rast, g), 1, true)).mean
+FROM ndvi,
+  ST_Buffer(ST_SetSRID(ST_MakePoint(500000, 4400000), 32630), 1000) AS g
+WHERE ST_Intersects(rast, g);
+What is the mean LST within 400 m of Plaça de l'Ajuntament, at EPSG:25830 point (725500, 4372300)?
+
+Deliverable
+One number in C (2 decimals) and the query.
+
+3. How much of the city is dangerously hot?
+
+How many hectares of land have an LST of at least 38 C?
+
+Deliverable
+Area in hectares (1 decimal) and the share of total land area in %.
+
+4. Defining a heat alert threshold
+
+The city wants its alert threshold set at the 90th percentile of land LST. What is that value? About how many hectares lie above it?
+
+Deliverable
+The 90th percentile in C (2 decimals) and the area above it in ha.
+

@@ -1,0 +1,30 @@
+1. 
+Load the GeoTIFF into a table lst with raster2pgsql using 50x50 tiles, 
+a spatial index and constraints. How many tiles were created, 
+what are the SRID and pixel size, and what are the minimum and maximum of band 1?
+
+Deliverable
+Four numbers: tile count, SRID, pixel size in m, and band-1 min and max. 
+Add one sentence saying whether the min and max are physically plausible.
+
+2. 
+Planners are assessing a 1 km x 1 km square centred on easting 725300, northing 4373750 (EPSG:25830)
+for shade sails. What is the mean LST inside that square, using valid pixels only?
+
+Deliverable
+The mean LST in degrees C to one decimal place, and the number of pixels it is based on.
+
+3.
+The city defines extreme heat as LST of at least 38 degrees C.
+How many hectares of central Valencia are in extreme heat on this date?
+
+Deliverable
+The area in hectares, rounded to the nearest hectare,
+plus the pixel count and the pixel area you used.
+
+4.
+Across all valid pixels, what are the median and the 90th-percentile LST,
+and how many degrees separate them?
+
+Deliverable
+Three numbers in degrees C to one decimal place: median, P90, and P90 minus median
